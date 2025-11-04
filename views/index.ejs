@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-4">
+    <div class="card p-3 sticky-top" style="top: 1rem;">
+      <h5>Create a post</h5>
+      <% if (!currentUser) { %>
+        <p class="text-muted">Sign in to create posts.</p>
+      <% } else { %>
+        <form method="post" action="/posts">
+          <div class="mb-2">
+            <input name="title" class="form-control" placeholder="Title" required>
+          </div>
+          <div class="mb-2">
+            <textarea name="body" class="form-control" rows="4" placeholder="Write here..." required></textarea>
+          </div>
+          <button class="btn btn-primary w-100">Post</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <% if (!posts || posts.length === 0) { %>
+      <div class="alert alert-info">No posts yet. Be the first to write one!</div>
+    <% } %>
+
+    <% posts.forEach(p => { %>
+      <div class="card mb-3 p-3">
+        <h5 class="mb-1"><%= p.title %></h5>
+        <div class="text-muted small mb-2">
+          by <%= p.creator_name %> · <%= new Date(p.date_created).toLocaleString() %>
+        </div>
+        <p style="white-space: pre-wrap;"><%= p.body %></p>
+
+        <% if (currentUser && currentUser.user_id === p.creator_user_id) { %>
+          <a class="btn btn-sm btn-outline-secondary" href="/posts/<%= p.blog_id %>/edit">Edit</a>
+          <form method="post" action="/posts/<%= p.blog_id %>/delete" class="d-inline">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,36 @@
+{
+  "name": "cs-312-miniproject-3",
+  "version": "1.0.0",
+  "description": "CS 312 Mini Project 3 - Blog with PostgreSQL and Auth",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon app.js",
+    "start": "node app.js",
+    "db:setup": "psql -d BlogDB -f sql/schema.sql && psql -d BlogDB -f sql/seed.sql",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "method-override": "^3.0.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ethanmeyer902/CS-312-MiniProject-3.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ethanmeyer902/CS-312-MiniProject-3/issues"
+  },
+  "homepage": "https://github.com/ethanmeyer902/CS-312-MiniProject-3#readme",
+  "license": "ISC"
+}
